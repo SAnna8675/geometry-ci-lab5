@@ -1,27 +1,52 @@
-name: Geometry CI Test Fixed
-on: [push]
+name: Geometry CI/CD Lab 5
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
 
 jobs:
   test-ubuntu:
     runs-on: ubuntu-latest
     
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-python@v4
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up Python
+      uses: actions/setup-python@v4
       with:
         python-version: '3.10'
-    - run: python test_geometry.py
-    
+        
+    - name: Run tests on Ubuntu
+      run: |
+        echo "Starting tests on Ubuntu..."
+        python test_geometry.py
+        echo "Ubuntu tests completed!"
+        
   test-windows:
     runs-on: windows-latest
     
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-python@v4
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up Python
+      uses: actions/setup-python@v4
       with:
         python-version: '3.10'
-    - name: Set UTF-8 encoding on Windows
-      run: chcp 65001
-    - name: Run tests with UTF-8
-      run: python test_geometry.py
-      shell: cmd
+        
+    - name: Fix Windows encoding for Russian text
+      run: chcp 65001 
+      
+    - name: Set PYTHONIOENCODING environment variable
+      run: |
+        echo "PYTHONIOENCODING=utf-8" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+        
+    - name: Run tests on Windows
+      run: |
+        echo "Starting tests on Windows..."
+        python test_geometry.py
+        echo "Windows tests completed!"
+      shell: pwsh
