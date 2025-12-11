@@ -1,0 +1,41 @@
+name: Geometry CI Test
+on: [push]
+
+jobs:
+  test-ubuntu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5  # Ограничиваем время
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+        
+    - name: Run tests
+      run: |
+        echo "Starting geometry tests on Ubuntu..."
+        python test_geometry.py
+        echo "All tests passed!"
+        
+  test-windows:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+        
+    - name: Run tests
+      run: |
+        echo "Starting geometry tests on Windows..."
+        python test_geometry.py
+        echo "All tests passed!"
